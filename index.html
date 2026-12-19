@@ -1488,7 +1488,7 @@ ${marquee()}
 ${nextitBlock()}`;
 },
 
-"/destinations"(){setT("Destinations");return `<div class="w"><h1 data-rv>Destinations</h1>${filters()}</div>`;},
+"/destinations"(){setT("Destinations","Explore 19 destinations across Bangladesh, including beaches, mangrove forests, tea gardens, historic cities and cultural landmarks.",{ld:{"@type":"ItemList","name":"Destinations in Bangladesh","itemListElement":D.map((x,i)=>({"@type":"ListItem","position":i+1,"name":x.n,"url":"https://bangladesh-visit.web.app/destinations/"+x.id+"/"}))}});return `<div class="w"><h1 data-rv>Destinations</h1>${filters()}</div>`;},
 
 "/history"(){
   setT("History and heritage");
