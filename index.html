@@ -1641,8 +1641,8 @@ function route(){
   scrollMem[curKey]=lastY;
   clearTimeout(_ty);clearInterval(_tm);
   if(revObs) revObs.disconnect();
-  const path=location.pathname.replace(/\\/+$/, "")||"/";
-  const cleanDestination=path.match(/^\\/destinations\\/([^/]+)$/);
+  const path=location.pathname.replace(/\/+$/, "")||"/";
+  const cleanDestination=path.match(/^\/destinations\/([^/]+)$/);
   const p=location.hash.slice(1)||(cleanDestination?"/d/"+cleanDestination[1]:(path==="/destinations"?"/destinations":"/"));
   window.__currentRoute=p;
   nav(p);
