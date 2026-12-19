@@ -1318,7 +1318,7 @@ function setT(t,d,o){
   o=o||{};
   const full=t+" — Discover Bangladesh";
   document.title=full;
-  const base=location.href.split("#")[0],url=base+(location.hash&&location.hash!=="#/"?location.hash:"");
+  const url="https://bangladesh-visit.web.app/";
   const set=(sel,attr,v)=>{const e=document.querySelector(sel);if(e&&v)e.setAttribute(attr,v);};
   if(o.kw) set("meta[name=keywords]","content",o.kw);
   if(d){set("meta[name=description]","content",d);set('meta[property="og:description"]',"content",d);set('meta[name="twitter:description"]',"content",d);}
@@ -1377,7 +1377,7 @@ function marquee(){
   const W=["Traveling","Explore","Bangladesh","View"];
   const names=D.map(x=>[x.n,x.id]);
   const out=[];let k=0;
-  names.forEach((n,i)=>{out.push(["#/d/"+n[1],n[0],1]);if(i%4===3)out.push(["#/destinations",W[k++%W.length],0]);});
+  names.forEach((n,i)=>{out.push(["/destinations/"+n[1]+"/",n[0],1]);if(i%4===3)out.push(["#/destinations",W[k++%W.length],0]);});
   W.forEach(w=>out.push(["#/destinations",w,0]));
   const chips=(dup)=>out.map(o=>'<a class="mq-c'+(o[2]?'':' mq-w')+'" href="'+o[0]+'"'+(dup?' tabindex="-1"':'')+'>'+esc(o[1])+'</a>').join("");
   return '<div class="mq" role="region" aria-label="Explore Bangladesh keywords"><div class="mq-t"><div class="mq-s">'+chips(0)+'</div><div class="mq-s" aria-hidden="true">'+chips(1)+'</div></div></div>';
@@ -1466,7 +1466,7 @@ function heroWords(txt){
 
 const R={
 "/"(){
-  setT("Discover the Soul of Bengal","Plan a trip to Bangladesh: Sundarbans, Cox's Bazar, Sylhet tea gardens, UNESCO heritage, food, culture and practical travel essentials.",{ld:{"@type":"ItemList","name":"Top destinations in Bangladesh","itemListElement":D.slice(0,12).map((x,i)=>({"@type":"ListItem","position":i+1,"name":x.n,"url":location.href.split("#")[0]+"#/d/"+x.id}))}});
+  setT("Discover the Soul of Bengal","Plan a trip to Bangladesh: Sundarbans, Cox's Bazar, Sylhet tea gardens, UNESCO heritage, food, culture and practical travel essentials.",{ld:{"@type":"ItemList","name":"Top destinations in Bangladesh","itemListElement":D.slice(0,12).map((x,i)=>({"@type":"ListItem","position":i+1,"name":x.n,"url":"https://bangladesh-visit.web.app/destinations/"+x.id+"/"}))}});
   return `<section class="hero">
   <div class="hero-slides" aria-hidden="true"></div>
   <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1592,7 +1592,7 @@ function plan(){
   const b=+bd.value||0,x=+rt.value;
   const tot=b*n;
   $("#pl").innerHTML='<ol class="plan">'+out.map((d,k)=>
-    `<li><span class="pn">${k+1}</span><div class="pb"><small>Day ${k+1}</small><select aria-label="Day ${k+1} destination" data-k="${k}">${D.map(o=>`<option value="${o.id}" ${o.id===d.id?"selected":""}>${esc(o.n)}</option>`).join("")}</select><a class="pl-g" href="#/d/${d.id}">View guide &rarr;</a></div></li>`
+    `<li><span class="pn">${k+1}</span><div class="pb"><small>Day ${k+1}</small><select aria-label="Day ${k+1} destination" data-k="${k}">${D.map(o=>`<option value="${o.id}" ${o.id===d.id?"selected":""}>${esc(o.n)}</option>`).join("")}</select><a class="pl-g" href="/destinations/${d.id}/">View guide &rarr;</a></div></li>`
   ).join("")+'</ol><div class="pbud"><span>Estimated budget</span><b>'+tot.toLocaleString()+' BDT</b>'+(x?`<em>≈ ${Math.round(tot/x).toLocaleString()} USD at your rate</em>`:"")+'</div>';
 }
 
@@ -1603,7 +1603,7 @@ function detail(id){
   const d=D.find(x=>x.id===id);
   if(!d) return nf();
   const _im=(IMAGES[d.id]||[]).find(u=>/^https:\/\/images\.unsplash\.com\/photo-/.test(u));
-  setT(d.n,d.s,{img:_im&&_im.split("?")[0]+"?q=75&w=1200&h=630&auto=format&fit=crop",ld:{"@type":"TouristDestination","name":d.n,"description":d.o||d.s,"url":location.href.split("#")[0]+"#/d/"+d.id,"containedInPlace":{"@type":"Country","name":"Bangladesh"},"touristType":(d.c||[]).join(", ")},kw:d.n+", "+d.n+" Bangladesh, "+d.n+" travel guide, how to visit "+d.n+", best time to visit "+d.n+", "+d.r+", "+(d.c||[]).join(" Bangladesh, ")+" Bangladesh, Bangladesh tourism"});
+  setT(d.n,d.s,{img:_im&&_im.split("?")[0]+"?q=75&w=1200&h=630&auto=format&fit=crop",ld:{"@type":"TouristDestination","name":d.n,"description":d.o||d.s,"url":"https://bangladesh-visit.web.app/destinations/"+d.id+"/","containedInPlace":{"@type":"Country","name":"Bangladesh"},"touristType":(d.c||[]).join(", ")},kw:d.n+", "+d.n+" Bangladesh, "+d.n+" travel guide, how to visit "+d.n+", best time to visit "+d.n+", "+d.r+", "+(d.c||[]).join(" Bangladesh, ")+" Bangladesh, Bangladesh tourism"});
   return `<div class="w">
   <p class="crumb"><a href="#/">Home</a> / <a href="#/destinations">Destinations</a> / ${esc(d.n)}</p>
   ${slider(d)}
@@ -1621,7 +1621,7 @@ function detail(id){
   <dialog class="dlg" id="dlg" aria-labelledby="dlgt"><div class="dlg-b"><h2 id="dlgt">${esc(d.n)}</h2><p>${esc(d.o)}</p>
     ${d.adv?`<p class="note"><b>Advisory:</b> ${esc(d.adv)}</p>`:""}
     <dl><div><dt>Region</dt><dd>${esc(d.r)}</dd></div><div><dt>Best time</dt><dd>${esc(d.t)}</dd></div><div><dt>Suggested stay</dt><dd>${esc(d.d)}</dd></div><div><dt>Getting there</dt><dd>${esc(d.x)}</dd></div></dl></div>
-    <div class="dlg-f"><button class="btn alt" type="button" id="dx">Close</button> <a class="btn" href="${esc(FULL_DETAILS[d.id]||("full-details-"+d.id+".html"))}">Full Details</a></div></dialog>
+    <div class="dlg-f"><button class="btn alt" type="button" id="dx">Close</button> <a class="btn" href="/destinations/${d.id}/">Full Details</a></div></dialog>
   </div>`;
 }
 
