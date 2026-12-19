@@ -5,7 +5,7 @@
 A modern, high-performance, fully client-side travel guide for Bangladesh.  
 Built with pure HTML, CSS and vanilla JavaScript — no frameworks, no build step.
 
-🔗 **Live Demo** (after GitHub Pages is enabled): `https://mdyasin-mollah.github.io/bangladesh-visit`
+🔗 **Live website:** https://bangladesh-visit.web.app/
 
 ---
 
@@ -31,27 +31,26 @@ Built with pure HTML, CSS and vanilla JavaScript — no frameworks, no build ste
 
 ```
 bangladesh-visit/
-├── index.html              # Main entry point (clean & lightweight)
-├── css/
-│   └── styles.css          # All styles (design tokens, components, animations)
-├── js/
-│   ├── data.js             # ★ All content lives here (destinations, images, history…)
-│   └── app.js              # Application logic (routing, UI, planner, etc.)
-├── README.md
-├── LICENSE
-└── .gitignore
+├── index.html
+├── destinations/
+│   ├── index.html
+│   └── <destination-slug>/index.html
+├── sitemap.xml
+├── robots.txt
+├── firebase.json
+├── css/styles.css
+└── README.md
 ```
 
-### Why this structure?
+The main experience is a lightweight HTML/CSS/JavaScript application. Each destination also has a crawlable static page with its own title, description, canonical URL and structured data.
 
-| File            | Purpose                                      | When to edit                          |
-|-----------------|----------------------------------------------|---------------------------------------|
-| `js/data.js`    | Destinations, images, history, culture, food | Adding places, changing descriptions  |
-| `css/styles.css`| Visual design & animations                   | Changing colors, layout, effects      |
-| `js/app.js`     | Routing & interactions                       | Almost never (unless adding features) |
-| `index.html`    | Page skeleton                                | Rarely                                |
+## SEO and indexing
 
----
+- Primary domain: `https://bangladesh-visit.web.app/`
+- Sitemap: `https://bangladesh-visit.web.app/sitemap.xml`
+- Robots policy: `https://bangladesh-visit.web.app/robots.txt`
+- Submit the sitemap in Google Search Console after verifying the property.
+- Sitemap submission helps discovery but does not guarantee indexing or rankings.
 
 ## Getting Started
 
@@ -77,13 +76,9 @@ npx serve .
 
 Then visit → http://localhost:8000
 
-### 3. Deploy with GitHub Pages
+### 3. Deploy with Firebase Hosting
 
-1. Go to repository **Settings → Pages**
-2. Source: **Deploy from a branch**
-3. Branch: `main` / folder: `/ (root)`
-4. Save → your site will be live at  
-   `https://mdyasin-mollah.github.io/bangladesh-visit`
+Push changes to the `main` branch. The GitHub Actions workflow in `.github/workflows/main.yml` deploys the repository to the configured Firebase Hosting project `bangladesh-visit`.
 
 ---
 
