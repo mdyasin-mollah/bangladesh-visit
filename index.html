@@ -1104,7 +1104,7 @@ const FULL_DETAILS={
   "chattogram":"full-details-chattogram.html","liberation":"full-details-liberation.html","nijhum":"full-details-nijhum.html",
   "barishal":"full-details-barishal.html"
 };
-const NAV=[["#/","Home"],["/destinations/","Destinations"],["#/history","History"],["#/culture","Culture & food"],["#/planner","Planner"],["#/essentials","Essentials"],["#/stories","Stories"],["#/about","About"],["#/map","Bangladesh Map"]];
+const NAV=[["#/","Home"],["#/destinations","Destinations"],["#/history","History"],["#/culture","Culture & food"],["#/planner","Planner"],["#/essentials","Essentials"],["#/stories","Stories"],["#/about","About"],["#/map","Bangladesh Map"]];
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mapQ=n=>"https://www.openstreetmap.org/search?query="+encodeURIComponent(n+" Bangladesh");
 const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1182,7 +1182,7 @@ function pic(d){
 }
 
 function card(d){
-  return `<a class="card" href="/destinations/${d.id}/" data-rv>
+  return `<a class="card" href="#/d/${d.id}" data-rv>
     <div class="ph">${pic(d)}</div>
     <div class="b">
       <span class="tag">${esc(d.r)}</span> ${d.u?'<span class="unesco">UNESCO</span>':''}
@@ -1377,7 +1377,7 @@ function marquee(){
   const W=["Traveling","Explore","Bangladesh","View"];
   const names=D.map(x=>[x.n,x.id]);
   const out=[];let k=0;
-  names.forEach((n,i)=>{out.push(["/destinations/"+n[1]+"/",n[0],1]);if(i%4===3)out.push(["#/destinations",W[k++%W.length],0]);});
+  names.forEach((n,i)=>{out.push(["#/d/"+n[1],n[0],1]);if(i%4===3)out.push(["#/destinations",W[k++%W.length],0]);});
   W.forEach(w=>out.push(["#/destinations",w,0]));
   const chips=(dup)=>out.map(o=>'<a class="mq-c'+(o[2]?'':' mq-w')+'" href="'+o[0]+'"'+(dup?' tabindex="-1"':'')+'>'+esc(o[1])+'</a>').join("");
   return '<div class="mq" role="region" aria-label="Explore Bangladesh keywords"><div class="mq-t"><div class="mq-s">'+chips(0)+'</div><div class="mq-s" aria-hidden="true">'+chips(1)+'</div></div></div>';
@@ -1592,7 +1592,7 @@ function plan(){
   const b=+bd.value||0,x=+rt.value;
   const tot=b*n;
   $("#pl").innerHTML='<ol class="plan">'+out.map((d,k)=>
-    `<li><span class="pn">${k+1}</span><div class="pb"><small>Day ${k+1}</small><select aria-label="Day ${k+1} destination" data-k="${k}">${D.map(o=>`<option value="${o.id}" ${o.id===d.id?"selected":""}>${esc(o.n)}</option>`).join("")}</select><a class="pl-g" href="/destinations/${d.id}/">View guide &rarr;</a></div></li>`
+    `<li><span class="pn">${k+1}</span><div class="pb"><small>Day ${k+1}</small><select aria-label="Day ${k+1} destination" data-k="${k}">${D.map(o=>`<option value="${o.id}" ${o.id===d.id?"selected":""}>${esc(o.n)}</option>`).join("")}</select><a class="pl-g" href="#/d/${d.id}">View guide &rarr;</a></div></li>`
   ).join("")+'</ol><div class="pbud"><span>Estimated budget</span><b>'+tot.toLocaleString()+' BDT</b>'+(x?`<em>≈ ${Math.round(tot/x).toLocaleString()} USD at your rate</em>`:"")+'</div>';
 }
 
@@ -1621,7 +1621,7 @@ function detail(id){
   <dialog class="dlg" id="dlg" aria-labelledby="dlgt"><div class="dlg-b"><h2 id="dlgt">${esc(d.n)}</h2><p>${esc(d.o)}</p>
     ${d.adv?`<p class="note"><b>Advisory:</b> ${esc(d.adv)}</p>`:""}
     <dl><div><dt>Region</dt><dd>${esc(d.r)}</dd></div><div><dt>Best time</dt><dd>${esc(d.t)}</dd></div><div><dt>Suggested stay</dt><dd>${esc(d.d)}</dd></div><div><dt>Getting there</dt><dd>${esc(d.x)}</dd></div></dl></div>
-    <div class="dlg-f"><button class="btn alt" type="button" id="dx">Close</button> <a class="btn" href="/destinations/${d.id}/">Full Details</a></div></dialog>
+    <div class="dlg-f"><button class="btn alt" type="button" id="dx">Close</button> <a class="btn" href="#/d/${d.id}">Full Details</a></div></dialog>
   </div>`;
 }
 
