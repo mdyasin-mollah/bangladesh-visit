@@ -91,7 +91,7 @@ Then visit → http://localhost:8000
 
 ### Adding / Editing Destinations
 
-Open `js/data.js` and edit the `D` array:
+Open `index.html` and edit the destination data array (`D`):
 
 ```js
 {
@@ -112,7 +112,7 @@ Open `js/data.js` and edit the `D` array:
 
 ### Adding Images
 
-In the same file, update the `IMAGES` object:
+In `index.html`, update the `IMAGES` object:
 
 ```js
 "my-place": [
